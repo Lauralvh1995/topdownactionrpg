@@ -43,14 +43,13 @@ func _calculate_movement_parameters() -> void:
 
 func _ready() -> void:
 	_calculate_movement_parameters()
-	var temp_forward = camera.global_transform.basis.z
-	camera_forward = Vector3(temp_forward.x, 0, temp_forward.z)
 	state_machine.initialize()
 
 func _process(delta: float) -> void:
 	input_dir = Input.get_vector("left", "right", "forward", "back").normalized()
-	rotated_dir = Vector3(input_dir.x, 0, input_dir.y).rotated(
-		Vector3.UP, atan2(camera_forward.z,camera_forward.x))
+	var direction = input_dir.rotated(-camera.global_rotation.y)
+	rotated_dir = Vector3(direction.x, 0, direction.y)
+	print(rotated_dir)
 	
 	if has_input():
 		rotation.y = lerp_angle(rotation.y, 
