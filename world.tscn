@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dvs4ummcfjc3e" path="res://CameraRig.tscn" id="2_4u05h"]
 [ext_resource type="Material" uid="uid://cx14t5xn30km8" path="res://GreyBoxMaterials/FloorMaterial.tres" id="2_tttc6"]
 [ext_resource type="Material" uid="uid://bdcxqgddju4nx" path="res://GreyBoxMaterials/ObjectMaterial.tres" id="4_umfkq"]
-[ext_resource type="Script" uid="uid://co7u2dyr3jsam" path="res://target.gd" id="5_036b0"]
+[ext_resource type="PackedScene" uid="uid://bmvsiw6liyr1x" path="res://target.tscn" id="5_036b0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ibqwo"]
 size = Vector3(20, 1, 20)
@@ -12,13 +12,6 @@ size = Vector3(20, 1, 20)
 [sub_resource type="BoxMesh" id="BoxMesh_wtm3q"]
 material = ExtResource("2_tttc6")
 size = Vector3(20, 1, 20)
-
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwotr"]
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_iwotr"]
-
-[sub_resource type="BoxMesh" id="BoxMesh_iwotr"]
-size = Vector3(0.5, 0.5, 0.5)
 
 [node name="World" type="Node3D" unique_id=426102232]
 
@@ -40,6 +33,7 @@ follow_target = NodePath("../Player/CameraTargetController/CameraTarget")
 player = NodePath("../Player")
 
 [node name="Camera3D" parent="CameraController/SpringArm3D" parent_id_path=PackedInt32Array(1660372593, 921513898) index="0" unique_id=686923411 groups=["MainCamera"]]
+fov = 60.0
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1393011059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -98,77 +92,23 @@ use_collision = true
 size = Vector3(3, 1, 6)
 material = ExtResource("2_tttc6")
 
-[node name="Target" type="CharacterBody3D" parent="." unique_id=276481006 groups=["LockOnTargets"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.871904, -2.0818594, 16.326723)
-collision_layer = 12
-script = ExtResource("5_036b0")
+[node name="Target" parent="." unique_id=1120353632 instance=ExtResource("5_036b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.030956, -3, 20.024485)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=425219447]
-shape = SubResource("CapsuleShape3D_iwotr")
+[node name="Target2" parent="." unique_id=1806233842 instance=ExtResource("5_036b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.467931, -3.0000005, 14.654079)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Target" unique_id=1444379970]
-mesh = SubResource("CylinderMesh_iwotr")
+[node name="Target3" parent="." unique_id=1287622237 instance=ExtResource("5_036b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.117, 0, 6.098)
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Target/MeshInstance3D" unique_id=980267331]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.359)
-mesh = SubResource("BoxMesh_iwotr")
-
-[node name="CameraTarget" type="Node3D" parent="Target" unique_id=800914330]
-
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Target" unique_id=715382059]
-aabb = AABB(-0.5, -1, -0.5, 1.006, 2, 0.933)
-
-[node name="Target2" type="CharacterBody3D" parent="." unique_id=121918094 groups=["LockOnTargets"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.352849, -2.0818594, 11.517687)
-collision_layer = 12
-script = ExtResource("5_036b0")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target2" unique_id=125050500]
-shape = SubResource("CapsuleShape3D_iwotr")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Target2" unique_id=2070948023]
-mesh = SubResource("CylinderMesh_iwotr")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Target2/MeshInstance3D" unique_id=233208559]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.359)
-mesh = SubResource("BoxMesh_iwotr")
-
-[node name="CameraTarget" type="Node3D" parent="Target2" unique_id=1569783086]
-
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Target2" unique_id=1771094049]
-aabb = AABB(-0.5, -1, -0.5, 1.006, 2, 0.933)
-
-[node name="Target3" type="CharacterBody3D" parent="." unique_id=700655914 groups=["LockOnTargets"]]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2673464, 0.94096065, 7.4996777)
-collision_layer = 12
-script = ExtResource("5_036b0")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Target3" unique_id=57348519]
-shape = SubResource("CapsuleShape3D_iwotr")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Target3" unique_id=426238740]
-mesh = SubResource("CylinderMesh_iwotr")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Target3/MeshInstance3D" unique_id=963892074]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.359)
-mesh = SubResource("BoxMesh_iwotr")
-
-[node name="CameraTarget" type="Node3D" parent="Target3" unique_id=1081401209]
-
-[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Target3" unique_id=1358192121]
-aabb = AABB(-0.5, -1, -0.5, 1.006, 2, 0.933)
+[node name="Target4" parent="." unique_id=2097078191 instance=ExtResource("5_036b0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.68280363, 0, -5.974437)
 
 [connection signal="update_camera_mode" from="Player" to="Player/CameraTargetController" method="update_camera_mode"]
 [connection signal="update_camera_mode" from="Player" to="CameraController" method="change_camera_mode"]
 [connection signal="landed" from="Player/StateMachine/Jump" to="Player" method="landed"]
 [connection signal="landed" from="Player/StateMachine/Fall" to="Player" method="landed"]
 [connection signal="just_dashed" from="Player/StateMachine/Dash" to="Player" method="just_dashed"]
-[connection signal="screen_entered" from="Target/VisibleOnScreenNotifier3D" to="Target" method="_on_screen_entered"]
-[connection signal="screen_exited" from="Target/VisibleOnScreenNotifier3D" to="Target" method="_on_screen_exited"]
-[connection signal="screen_entered" from="Target2/VisibleOnScreenNotifier3D" to="Target2" method="_on_screen_entered"]
-[connection signal="screen_exited" from="Target2/VisibleOnScreenNotifier3D" to="Target2" method="_on_screen_exited"]
-[connection signal="screen_entered" from="Target3/VisibleOnScreenNotifier3D" to="Target3" method="_on_screen_entered"]
-[connection signal="screen_exited" from="Target3/VisibleOnScreenNotifier3D" to="Target3" method="_on_screen_exited"]
 
 [editable path="Player"]
 [editable path="CameraController"]

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://bmvsiw6liyr1x"]
+
+[ext_resource type="Script" uid="uid://co7u2dyr3jsam" path="res://target.gd" id="1_t2jmu"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwotr"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iwotr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwotr"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Target" type="CharacterBody3D" unique_id=1120353632 groups=["LockOnTargets"]]
+collision_layer = 12
+script = ExtResource("1_t2jmu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1684380372]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1959927191]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("CylinderMesh_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=123467974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.359)
+mesh = SubResource("BoxMesh_iwotr")
+
+[node name="CameraTarget" type="Node3D" parent="." unique_id=1671681897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="." unique_id=1837369142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+aabb = AABB(-0.5, -1, -0.5, 1.006, 2, 0.933)
+
+[connection signal="screen_entered" from="VisibleOnScreenNotifier3D" to="." method="_on_screen_entered"]
+[connection signal="screen_exited" from="VisibleOnScreenNotifier3D" to="." method="_on_screen_exited"]

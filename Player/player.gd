@@ -114,7 +114,7 @@ func handle_lockon_target():
 		CameraMode.camera_mode.NORMAL:
 			_set_nearest_target()
 		CameraMode.camera_mode.LOCKED_ON:
-			if global_position.distance_to(locked_on_target.global_position) > max_lockon_distance:
+			if global_position.distance_to(locked_on_target.global_position) >= max_lockon_distance:
 				camera_mode = CameraMode.camera_mode.NORMAL
 				update_camera_mode.emit(CameraMode.camera_mode.NORMAL)
 

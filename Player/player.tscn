@@ -19,8 +19,6 @@
 radius = 0.3
 height = 1.7
 
-[sub_resource type="SphereShape3D" id="SphereShape3D_iwotr"]
-
 [sub_resource type="PlaneMesh" id="PlaneMesh_o3771"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exhji"]
@@ -183,12 +181,16 @@ powerup_collection = Array[ExtResource("9_xy2m8")]([ExtResource("10_ocg16")])
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.85, 0)
 shape = SubResource("CapsuleShape3D_pipuh")
 
-[node name="CameraTargetController" type="Node3D" parent="." unique_id=1763386181 node_paths=PackedStringArray("camera_raycast", "camera_target")]
+[node name="CameraTargetController" type="Node3D" parent="." unique_id=1763386181 node_paths=PackedStringArray("camera_raycast", "camera_target", "camera_label")]
 script = ExtResource("10_2vevn")
 camera_raycast = NodePath("CameraTargetRaycast")
 camera_target = NodePath("CameraTarget")
-camera_offset = 0.0
+camera_offset = 0.25
 camera_mode = 1
+camera_label = NodePath("CameraTarget/Label3D")
+
+[node name="CameraTargetRaycast" type="RayCast3D" parent="CameraTargetController" unique_id=1995301000]
+target_position = Vector3(0, -2, 0)
 
 [node name="CameraTarget" type="Node3D" parent="CameraTargetController" unique_id=406588914]
 
@@ -196,12 +198,11 @@ camera_mode = 1
 billboard = 1
 no_depth_test = true
 fixed_size = true
+alpha_antialiasing_mode = 1
+texture_filter = 0
 text = "O"
-font_size = 16
+font_size = 7
 uppercase = true
-
-[node name="CameraTargetRaycast" type="ShapeCast3D" parent="CameraTargetController" unique_id=258590785]
-shape = SubResource("SphereShape3D_iwotr")
 
 [node name="FakeShadowController" type="Node3D" parent="." unique_id=753126232 node_paths=PackedStringArray("shadow_raycast", "shadow_anchor")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -252,5 +253,3 @@ collision_mask = 16
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=558191032]
 shape = SubResource("CylinderShape3D_gu6f8")
-
-[connection signal="update_camera_mode" from="." to="CameraTargetController" method="update_camera_mode"]
