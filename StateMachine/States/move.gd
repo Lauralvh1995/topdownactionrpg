@@ -3,6 +3,7 @@ class_name MoveState
 
 @export_category("Parameters")
 var movement_speed : float
+var acceleration : float
 var coyote_time : float
 var fall_gravity : float
 
@@ -14,6 +15,7 @@ var fall_gravity : float
 
 func initialize() -> void:
 	movement_speed = body.speed
+	acceleration = body.ACCELERATION
 	coyote_time = body.COYOTE_TIME
 	fall_gravity = body.fall_gravity
 
@@ -41,9 +43,10 @@ func physics_process(delta: float) -> BaseState:
 			body.velocity.y -= fall_gravity * delta
 	else:
 		body.jump_available = true
-
-	body.velocity.x = body.rotated_dir.x * movement_speed
-	body.velocity.z = body.rotated_dir.z * movement_speed
+	
+	var target_speed = body.rotated_dir * movement_speed
+	body.velocity.x = target_speed.x
+	body.velocity.z = target_speed.z
 	
 	body.move_and_slide()
 	
