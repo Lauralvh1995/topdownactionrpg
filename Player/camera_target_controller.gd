@@ -24,7 +24,7 @@ func _process(delta: float) -> void:
 				print("Where did the floor go?")
 		CameraMode.camera_mode.LOCKED_ON:
 			var dist_to_locked_on_target = parent.global_position.distance_to(parent.locked_on_target.global_position) * lock_on_distance_factor
-			global_position = parent.global_position + parent.global_position.direction_to(parent.locked_on_target.global_position) * dist_to_locked_on_target 
+			camera_target.global_position = parent.global_position + parent.global_position.direction_to(parent.locked_on_target.global_position) * dist_to_locked_on_target 
 
 func update_camera_mode(new_mode : CameraMode.camera_mode):
 	camera_mode = new_mode
@@ -34,5 +34,5 @@ func update_camera_mode(new_mode : CameraMode.camera_mode):
 			camera_target.global_position.y += camera_offset
 		CameraMode.camera_mode.LOCKED_ON:
 			var dist_to_locked_on_target = parent.global_position.distance_to(parent.locked_on_target.global_position) * lock_on_distance_factor
-			global_position = parent.global_position + parent.global_position.direction_to(parent.locked_on_target.global_position) * dist_to_locked_on_target 
+			camera_target.global_position = parent.global_position + parent.global_position.direction_to(parent.locked_on_target.global_position) * dist_to_locked_on_target 
 	
