@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://dvs4ummcfjc3e" path="res://CameraRig.tscn" id="2_4u05h"]
 [ext_resource type="Material" uid="uid://cx14t5xn30km8" path="res://GreyBoxMaterials/FloorMaterial.tres" id="2_tttc6"]
 [ext_resource type="Material" uid="uid://bdcxqgddju4nx" path="res://GreyBoxMaterials/ObjectMaterial.tres" id="4_umfkq"]
+[ext_resource type="Script" uid="uid://co7u2dyr3jsam" path="res://target.gd" id="5_036b0"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ibqwo"]
 size = Vector3(20, 1, 20)
@@ -11,6 +12,13 @@ size = Vector3(20, 1, 20)
 [sub_resource type="BoxMesh" id="BoxMesh_wtm3q"]
 material = ExtResource("2_tttc6")
 size = Vector3(20, 1, 20)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_iwotr"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iwotr"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwotr"]
+size = Vector3(0.5, 0.5, 0.5)
 
 [node name="World" type="Node3D" unique_id=426102232]
 
@@ -20,34 +28,18 @@ light_energy = 0.5
 shadow_enabled = true
 
 [node name="Player" parent="." unique_id=611830193 node_paths=PackedStringArray("camera") instance=ExtResource("1_vej28")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.881886, -2.6163473, 13.5457)
 collision_mask = 5
 camera = NodePath("../CameraController/SpringArm3D/Camera3D")
 
-[node name="CameraTargetController" parent="Player" index="3" unique_id=1763386181 node_paths=PackedStringArray("camera_raycast")]
-camera_raycast = NodePath("CameraTargetRaycast")
+[node name="CameraTargetController" parent="Player" index="3" unique_id=1763386181]
+camera_mode = 0
 
-[node name="Skeleton3D" parent="Player/player_test_model/Skinned Mesh" parent_id_path=PackedInt32Array(611830193, 1375671494) index="0" unique_id=116227036]
-bones/1/position = Vector3(-16.834446, 87.820595, 867.7091)
-bones/1/rotation = Quaternion(0.7041226, -0.059864596, -0.050166335, 0.7057697)
-bones/3/rotation = Quaternion(0.018402688, -0.013311791, 0.008535284, 0.9997056)
-bones/4/rotation = Quaternion(0.28255805, -0.043172278, -0.007626564, 0.95824796)
-bones/5/rotation = Quaternion(0.03731787, 0.030803569, 0.0005529978, 0.9988285)
-bones/7/rotation = Quaternion(0.067142196, 0.076998435, -0.07096328, 0.99223363)
-bones/9/rotation = Quaternion(-0.6184611, -0.30345026, -0.3045272, 0.6577896)
-bones/10/rotation = Quaternion(0.10552897, 0.69285744, -0.32553256, 0.63469756)
-bones/11/rotation = Quaternion(0.23532401, -0.0380163, 0.009236939, 0.97112936)
-bones/20/rotation = Quaternion(0.003060935, -0.71850514, 0.16781864, 0.67496514)
-bones/21/rotation = Quaternion(0.33500212, 0.012223507, -0.0043736896, 0.942128)
-bones/29/rotation = Quaternion(0.8977815, 0.33821017, -0.04170053, 0.27904004)
-bones/30/rotation = Quaternion(0.7610836, -0.16226768, 0.20843726, 0.59243137)
-bones/31/rotation = Quaternion(-0.59796447, 0.11331383, 0.19837809, 0.7682739)
-bones/34/rotation = Quaternion(0.9727985, -0.16392814, 0.020212233, 0.16242553)
-bones/35/rotation = Quaternion(0.39761823, 0.3180466, -0.14920413, 0.84763455)
-bones/36/rotation = Quaternion(-0.3163039, -0.17002685, -0.06992453, 0.9306736)
-
-[node name="CameraController" parent="." unique_id=1660372593 node_paths=PackedStringArray("follow_target") instance=ExtResource("2_4u05h")]
+[node name="CameraController" parent="." unique_id=1660372593 node_paths=PackedStringArray("follow_target", "player") instance=ExtResource("2_4u05h")]
 follow_target = NodePath("../Player/CameraTargetController/CameraTarget")
+player = NodePath("../Player")
+
+[node name="Camera3D" parent="CameraController/SpringArm3D" parent_id_path=PackedInt32Array(1660372593, 921513898) index="0" unique_id=686923411 groups=["MainCamera"]]
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1393011059]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
@@ -106,9 +98,77 @@ use_collision = true
 size = Vector3(3, 1, 6)
 material = ExtResource("2_tttc6")
 
+[node name="Target" type="CharacterBody3D" parent="." unique_id=276481006 groups=["LockOnTargets"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.871904, -2.0818594, 16.326723)
+collision_layer = 12
+script = ExtResource("5_036b0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=425219447]
+shape = SubResource("CapsuleShape3D_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target" unique_id=1444379970]
+mesh = SubResource("CylinderMesh_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target/MeshInstance3D" unique_id=980267331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.359)
+mesh = SubResource("BoxMesh_iwotr")
+
+[node name="CameraTarget" type="Node3D" parent="Target" unique_id=800914330]
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Target" unique_id=715382059]
+aabb = AABB(-0.5, -1, -0.5, 1.006, 2, 0.933)
+
+[node name="Target2" type="CharacterBody3D" parent="." unique_id=121918094 groups=["LockOnTargets"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.352849, -2.0818594, 11.517687)
+collision_layer = 12
+script = ExtResource("5_036b0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target2" unique_id=125050500]
+shape = SubResource("CapsuleShape3D_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target2" unique_id=2070948023]
+mesh = SubResource("CylinderMesh_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target2/MeshInstance3D" unique_id=233208559]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.359)
+mesh = SubResource("BoxMesh_iwotr")
+
+[node name="CameraTarget" type="Node3D" parent="Target2" unique_id=1569783086]
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Target2" unique_id=1771094049]
+aabb = AABB(-0.5, -1, -0.5, 1.006, 2, 0.933)
+
+[node name="Target3" type="CharacterBody3D" parent="." unique_id=700655914 groups=["LockOnTargets"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.2673464, 0.94096065, 7.4996777)
+collision_layer = 12
+script = ExtResource("5_036b0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target3" unique_id=57348519]
+shape = SubResource("CapsuleShape3D_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target3" unique_id=426238740]
+mesh = SubResource("CylinderMesh_iwotr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target3/MeshInstance3D" unique_id=963892074]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.359)
+mesh = SubResource("BoxMesh_iwotr")
+
+[node name="CameraTarget" type="Node3D" parent="Target3" unique_id=1081401209]
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="Target3" unique_id=1358192121]
+aabb = AABB(-0.5, -1, -0.5, 1.006, 2, 0.933)
+
+[connection signal="update_camera_mode" from="Player" to="Player/CameraTargetController" method="update_camera_mode"]
+[connection signal="update_camera_mode" from="Player" to="CameraController" method="change_camera_mode"]
 [connection signal="landed" from="Player/StateMachine/Jump" to="Player" method="landed"]
 [connection signal="landed" from="Player/StateMachine/Fall" to="Player" method="landed"]
 [connection signal="just_dashed" from="Player/StateMachine/Dash" to="Player" method="just_dashed"]
+[connection signal="screen_entered" from="Target/VisibleOnScreenNotifier3D" to="Target" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Target/VisibleOnScreenNotifier3D" to="Target" method="_on_screen_exited"]
+[connection signal="screen_entered" from="Target2/VisibleOnScreenNotifier3D" to="Target2" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Target2/VisibleOnScreenNotifier3D" to="Target2" method="_on_screen_exited"]
+[connection signal="screen_entered" from="Target3/VisibleOnScreenNotifier3D" to="Target3" method="_on_screen_entered"]
+[connection signal="screen_exited" from="Target3/VisibleOnScreenNotifier3D" to="Target3" method="_on_screen_exited"]
 
 [editable path="Player"]
 [editable path="CameraController"]

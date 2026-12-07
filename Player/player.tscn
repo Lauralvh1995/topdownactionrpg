@@ -96,7 +96,6 @@ animation = &"Sprint"
 animation = &"Walk"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_yabjd"]
-graph_offset = Vector2(-395.79404, -1.1409149)
 nodes/output/position = Vector2(1320, 140)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_ytb7u")
 nodes/Animation/position = Vector2(960, 320)
@@ -120,10 +119,14 @@ nodes/Walk/node = SubResource("AnimationNodeAnimation_8br8u")
 nodes/Walk/position = Vector2(-100, 200)
 node_connections = [&"output", 0, &"Attack", &"Attack", 0, &"GroundAir", &"Attack", 1, &"Animation", &"GroundAir", 0, &"IdleMove", &"GroundAir", 1, &"Jump", &"IdleMove", 0, &"Idle", &"IdleMove", 1, &"Move", &"Move", 0, &"Walk", &"Move", 1, &"Run", &"Move", 2, &"Sprint"]
 
-[node name="Player" type="CharacterBody3D" unique_id=467635578 node_paths=PackedStringArray("camera", "fake_shadow_controller", "state_machine", "power_up_controller", "animation_controller")]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_gu6f8"]
+radius = 1.0
+
+[node name="Player" type="CharacterBody3D" unique_id=467635578 node_paths=PackedStringArray("camera", "camera_target", "fake_shadow_controller", "state_machine", "power_up_controller", "animation_controller")]
 collision_layer = 2
 script = ExtResource("1_2kueo")
 camera = NodePath(".")
+camera_target = NodePath("CameraTargetController/CameraTarget")
 fake_shadow_controller = NodePath("FakeShadowController")
 state_machine = NodePath("StateMachine")
 power_up_controller = NodePath("PowerUpController")
@@ -185,8 +188,17 @@ script = ExtResource("10_2vevn")
 camera_raycast = NodePath("CameraTargetRaycast")
 camera_target = NodePath("CameraTarget")
 camera_offset = 0.0
+camera_mode = 1
 
 [node name="CameraTarget" type="Node3D" parent="CameraTargetController" unique_id=406588914]
+
+[node name="Label3D" type="Label3D" parent="CameraTargetController/CameraTarget" unique_id=815556972]
+billboard = 1
+no_depth_test = true
+fixed_size = true
+text = "O"
+font_size = 16
+uppercase = true
 
 [node name="CameraTargetRaycast" type="ShapeCast3D" parent="CameraTargetController" unique_id=258590785]
 shape = SubResource("SphereShape3D_iwotr")
@@ -232,3 +244,13 @@ parameters/GroundAir/blend_amount = 1.0
 parameters/IdleMove/blend_amount = 0.0
 parameters/Jump/conditions/Land = false
 parameters/Move/blend_amount = 0.0
+
+[node name="InteractionArea" type="Area3D" parent="." unique_id=1741795407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+collision_layer = 128
+collision_mask = 16
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=558191032]
+shape = SubResource("CylinderShape3D_gu6f8")
+
+[connection signal="update_camera_mode" from="." to="CameraTargetController" method="update_camera_mode"]
